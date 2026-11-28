@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI MAX - YouTube Assistant</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #101426;
+  color: white;
+}
+.container {
+  max-width: 700px;
+  margin: auto;
+}
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  color: #65a9ff;
+}
+.subtitle { color: #b8c1d9; }
+.panel {
+  background: #1c2540;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+label {
+  display: block;
+  margin: 14px 0 8px;
+}
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #475475;
+  background: #101426;
+  color: white;
+  font-size: 16px;
+}
+button {
+  padding: 13px 18px;
+  background: #2778ed;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.generate {
+  width: 100%;
+  margin-top: 18px;
+}
+.result {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  color: #e1e8fa;
+}
+.copy { margin-top: 10px; }
+footer {
+  text-align: center;
+  color: #9ba8c5;
+  margin-top: 25px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">✦ AI MAX</div>
+  <p class="subtitle">Your YouTube Content Assistant</p>
+</header>
+
+<div class="panel">
+  <h2>Create YouTube Content</h2>
+
+  <label>Enter your video topic</label>
+  <input id="topic" placeholder="Example: Islamic Dua">
+
+  <label>Select video category</label>
+  <select id="category">
+    <option>Islamic</option>
+    <option>Education</option>
+    <option>Gaming</option>
+    <option>Technology</option>
+    <option>Entertainment</option>
+  </select>
+
+  <label>Video type</label>
+  <select id="type">
+    <option>YouTube Shorts</option>
+    <option>Long Video</option>
+  </select>
+
+  <button class="generate" onclick="generate()">
+    Generate Content
+  </button>
+</div>
+
+<div class="panel">
+  <h3>Video Titles</h3>
+  <div id="titles" class="result">Your titles will appear here.</div>
+  <button class="copy" onclick="copyText('titles')">Copy Titles</button>
+</div>
+
+<div class="panel">
+  <h3>Video Description</h3>
+  <div id="description" class="result">Your description will appear here.</div>
+  <button class="copy" onclick="copyText('description')">Copy Description</button>
+</div>
+
+<div class="panel">
+  <h3>Hashtags</h3>
+  <div id="hashtags" class="result">Your hashtags will appear here.</div>
+  <button class="copy" onclick="copyText('hashtags')">Copy Hashtags</button>
+</div>
+
+<footer>AI MAX © 2026 | Your Content, Your Creativity</footer>
+<div class="panel">
+  <h3>AI Prompt Generator</h3>
+  <p>Create a prompt for your AI assistant.</p>
+  <button onclick="makePrompt()">
+    Create AI Prompt
+  </button>
+  <div id="aiPrompt" class="result"></div>
+  <button class="copy" onclick="copyText('aiPrompt')">
+    Copy AI Prompt
+  </button>
+</div>
+
+</div>
+
+<script>
+async function generate() {
+  const topic = document.getElementById("topic").value.trim();
+  const category = document.getElementById("category").value;
+  const type = document.getElementById("type").value;
+
+  if (!topic) {
+    alert("Please enter a video topic!");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:3000/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        topic: topic,
+        category: category,
+        type: type
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error("Backend connection failed");
+    }
+
+    const titles = [
+      `Amazing ${topic} | Must Watch!`,
+      `Learn About ${topic} Today`,
+      `${topic} - Everything You Need to Know`,
+      `Best ${topic} Video for You`,
+      `Discover the Beauty of ${topic}`
+    ];
+
+    document.getElementById("titles").textContent =
+      titles.map((t, i) => `${i + 1}. ${t}`).join("\n");
+
+    document.getElementById("description").textContent =
+      `Welcome to AI MAX!\n\nIn this ${type}, we explore ${topic}.\n\nCategory: ${category}\n\nWatch, learn and share this video!`;
+
+    const tags = [
+      "#YouTube",
+      "#Shorts",
+      "#AI",
+      "#" + category,
+      "#" + topic.replace(/\s+/g, "")
+    ];
+
+    document.getElementById("hashtags").textContent =
+      tags.join(" ");
+
+    alert("AI MAX Backend Connected Successfully!");
+
+  } catch (error) {
+    alert("Backend connection failed. Check whether the server is running.");
+  }
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text)
+    .then(() => alert("Copied successfully!"))
+    .catch(() => alert("Copy is unavailable in this browser."));
+}
+
+function makePrompt() {
+  const topic = document.getElementById("topic").value.trim();
+  const category = document.getElementById("category").value;
+  const type = document.getElementById("type").value;
+
+  if (!topic) {
+    alert("Please enter a topic first!");
+    return;
+  }
+
+  const prompt = `
+You are a professional YouTube content assistant.
+
+Topic: ${topic}
+Category: ${category}
+Video type: ${type}
+
+Generate:
+1. Five attractive video titles.
+2. One engaging description.
+3. Ten relevant hashtags.
+
+Make the content original, useful and relevant.
+`;
+
+  document.getElementById("aiPrompt").textContent = prompt;
+}
+
+</script>
+</body>
+</html>
