@@ -6,71 +6,136 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI MAX - YouTube Assistant</title>
 <style>
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 25px;
+  padding: 30px 18px;
   font-family: Arial, sans-serif;
-  background: #101426;
-  color: white;
+  background: linear-gradient(135deg, #080d1c, #111d38, #17112f);
+  color: #ffffff;
+  min-height: 100vh;
 }
+
 .container {
-  max-width: 700px;
+  max-width: 850px;
   margin: auto;
 }
+
 header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 38px;
+  padding: 25px 10px;
 }
+
 .logo {
-  font-size: 38px;
-  font-weight: bold;
-  color: #65a9ff;
+  font-size: 46px;
+  font-weight: 800;
+  color: #72aaff;
+  letter-spacing: 2px;
 }
-.subtitle { color: #b8c1d9; }
-.panel {
-  background: #1c2540;
-  padding: 22px;
-  border-radius: 15px;
-  margin-bottom: 18px;
-}
-label {
-  display: block;
-  margin: 14px 0 8px;
-}
-input, select {
-  width: 100%;
-  padding: 13px;
-  border-radius: 8px;
-  border: 1px solid #475475;
-  background: #101426;
-  color: white;
+
+.subtitle {
+  color: #aab8d3;
   font-size: 16px;
 }
-button {
-  padding: 13px 18px;
-  background: #2778ed;
-  border: none;
-  color: white;
-  border-radius: 8px;
-  cursor: pointer;
+
+.panel {
+  background: rgba(28, 39, 68, 0.9);
+  border: 1px solid #34466b;
+  padding: 26px;
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+h2, h3 {
+  color: #e5edff;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 17px 0 9px;
+  color: #cbd8f1;
   font-weight: bold;
 }
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #43577f;
+  background: #101a30;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #65a9ff;
+}
+
+button {
+  padding: 14px 20px;
+  background: linear-gradient(90deg, #2878ed, #7656e8);
+  border: none;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
 .generate {
   width: 100%;
-  margin-top: 18px;
+  margin-top: 22px;
+  padding: 16px;
+  font-size: 17px;
 }
+
 .result {
   white-space: pre-wrap;
-  line-height: 1.6;
-  color: #e1e8fa;
+  line-height: 1.8;
+  color: #dce7ff;
+  overflow-wrap: anywhere;
 }
-.copy { margin-top: 10px; }
+
+.copy {
+  margin-top: 14px;
+}
+
 footer {
   text-align: center;
   color: #9ba8c5;
-  margin-top: 25px;
+  margin-top: 30px;
+  padding: 15px;
+  font-size: 13px;
 }
+
+@media (max-width: 600px) {
+  body {
+    padding: 15px 12px;
+  }
+
+  .logo {
+    font-size: 36px;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+}
+
 </style>
 </head>
 <body>
