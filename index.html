@@ -150,58 +150,33 @@ async function generate() {
     alert("Please enter a video topic!");
     return;
   }
-
-  try {
-    const response = await fetch("/generate", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        topic: topic,
-        category: category,
-        type: type
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error("Backend connection failed");
-    }
-
     const titles = [
-      `Amazing ${topic} | Must Watch!`,
-      `Learn About ${topic} Today`,
-      `${topic} - Everything You Need to Know`,
-      `Best ${topic} Video for You`,
-      `Discover the Beauty of ${topic}`
-    ];
+  `Amazing ${topic} | Must Watch!`,
+  `Learn About ${topic} Today`,
+  `${topic} - Everything You Need to Know`,
+  `Best ${topic} Video for You`,
+  `Discover the Beauty of ${topic}`
+];
 
-    document.getElementById("titles").textContent =
-      titles.map((t, i) => `${i + 1}. ${t}`).join("\n");
+document.getElementById("titles").textContent =
+  titles.map((t, i) => `${i + 1}. ${t}`).join("\n");
 
-    document.getElementById("description").textContent =
-      `Welcome to AI MAX!\n\nIn this ${type}, we explore ${topic}.\n\nCategory: ${category}\n\nWatch, learn and share this video!`;
+document.getElementById("description").textContent =
+  `Welcome to AI MAX!\n\nIn this ${type}, we explore ${topic}.\n\nCategory: ${category}\n\nWatch, learn and share this video!`;
 
-    const tags = [
-      "#YouTube",
-      "#Shorts",
-      "#AI",
-      "#" + category,
-      "#" + topic.replace(/\s+/g, "")
-    ];
+const tags = [
+  "#YouTube",
+  "#Shorts",
+  "#AI",
+  "#" + category,
+  "#" + topic.replace(/\s+/g, "")
+];
 
-    document.getElementById("hashtags").textContent =
-      tags.join(" ");
+document.getElementById("hashtags").textContent =
+  tags.join(" ");
 
-    alert("AI MAX Backend Connected Successfully!");
-
-  } catch (error) {
-    alert("Backend connection failed. Check whether the server is running.");
-  }
+alert("AI MAX Content Generated Successfully!");
 }
-
 function copyText(id) {
   const text = document.getElementById(id).textContent;
   navigator.clipboard.writeText(text)
