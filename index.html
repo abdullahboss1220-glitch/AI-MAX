@@ -145,9 +145,22 @@ footer {
   <div class="logo">✦ AI MAX</div>
   <p class="subtitle">Your YouTube Content Assistant</p>
 </header>
-
-<div class="panel">
-  <h2>Create YouTube Content</h2>
+<nav style="
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding: 18px;
+  margin-bottom: 25px;
+  background: #1c2540;
+  border: 1px solid #34466b;
+  border-radius: 12px;
+">
+  <a href="#home" style="color:#72aaff;text-decoration:none;font-weight:bold;">Home</a>
+  <a href="#features" style="color:#72aaff;text-decoration:none;font-weight:bold;">Features</a>
+  <a href="#about" style="color:#72aaff;text-decoration:none;font-weight:bold;">About</a>
+</nav>
+  <div class="panel" id="home">
+<h2>Create YouTube Content</h2>
 
   <label>Enter your video topic</label>
   <input id="topic" placeholder="Example: Islamic Dua">
@@ -202,7 +215,18 @@ footer {
     Copy AI Prompt
   </button>
 </div>
+<div class="panel" id="features">
+  <h2>AI MAX Features</h2>
+  <p>Generate YouTube video titles.</p>
+  <p>Create engaging video descriptions.</p>
+  <p>Generate relevant hashtags.</p>
+  <p>Create AI prompts for your content.</p>
+</div>
 
+<div class="panel" id="about">
+  <h2>About AI MAX</h2>
+  <p>AI MAX is a YouTube Content Assistant that helps creators prepare titles, descriptions, hashtags and creative prompts easily.</p>
+</div>
 </div>
 
 <script>
