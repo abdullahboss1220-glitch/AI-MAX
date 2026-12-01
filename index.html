@@ -232,20 +232,23 @@ footer {
   <h2>Contact Us</h2>
   <p>Have a question? Send us a message.</p>
 
-  <label>Your Name</label>
-  <input type="text" placeholder="Enter your name">
+  <form action="https://formsubmit.co/bossfire1220@gmail.com" method="POST">
 
-  <label>Your Email</label>
-  <input type="email" placeholder="Enter your email">
+    <input type="hidden" name="_subject" value="New AI MAX Message">
 
-  <label>Your Message</label>
-  <textarea placeholder="Write your message" rows="5"
-  style="width:100%;padding:15px;border-radius:10px;background:#101a30;color:white;border:1px solid #43577f;"></textarea>
+    <label>Your Name</label>
+    <input type="text" name="name" placeholder="Enter your name" required>
 
-  <button class="generate" type="button"
-  onclick="alert('Contact form will be connected soon!')">
-    Send Message
-  </button>
+    <label>Your Email</label>
+    <input type="email" name="email" placeholder="Enter your email" required>
+
+    <label>Your Message</label>
+    <textarea name="message" placeholder="Write your message" rows="5"
+    style="width:100%;padding:15px;border-radius:10px;background:#101a30;color:white;border:1px solid #43577f;" required></textarea>
+
+    <button class="generate" type="submit">Send Message</button>
+
+  </form>
 </div>
 </div>
 
