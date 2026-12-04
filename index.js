@@ -1,31 +1,20 @@
-
 const http = require("http");
-const fs = require("fs");
-const path = require("path");
-
 const cors = require("cors");
+
 const corsMiddleware = cors();
 
 const server = http.createServer((req, res) => {
   corsMiddleware(req, res, () => {
 
     if (req.method === "GET" && req.url === "/") {
-      const filePath = path.join(__dirname, "index.html");
-
-      fs.readFile(filePath, (err, content) => {
-        if (err) {
-          res.writeHead(500);
-          res.end("AI MAX page could not be loaded");
-          return;
-        }
-
-        res.writeHead(200, {
-          "Content-Type": "text/html"
-        });
-
-        res.end(content);
+      res.writeHead(200, {
+        "Content-Type": "application/json"
       });
 
+      res.end(JSON.stringify({
+        message: "AI MAX Backend is Working!",
+        status: "Success"
+      }));
       return;
     }
 
@@ -42,7 +31,9 @@ const server = http.createServer((req, res) => {
         try {
           data = JSON.parse(body);
         } catch (error) {
-          res.writeHead(400);
+          res.writeHead(400, {
+            "Content-Type": "application/json"
+          });
           res.end(JSON.stringify({ error: "Invalid JSON" }));
           return;
         }
@@ -69,5 +60,5 @@ const server = http.createServer((req, res) => {
 const PORT = process.env.PORT || 3000;
 
 server.listen(PORT, () => {
-  console.log("AI MAX server running on port " + PORT);
+  console.log(`AI MAX server running on port ${PORT}`);
 });
