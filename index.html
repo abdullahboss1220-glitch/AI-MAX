@@ -244,7 +244,8 @@ footer {
 </div>
 
 <script>
-async function generate() {
+  
+function generate() {
   const topic = document.getElementById("topic").value.trim();
   const category = document.getElementById("category").value;
   const type = document.getElementById("type").value;
@@ -253,38 +254,45 @@ async function generate() {
     alert("Please enter a video topic!");
     return;
   }
-    const titles = [
-  `Amazing ${topic} | Must Watch!`,
-  `Learn About ${topic} Today`,
-  `${topic} - Everything You Need to Know`,
-  `Best ${topic} Video for You`,
-  `Discover the Beauty of ${topic}`
-];
 
-document.getElementById("titles").textContent =
-  titles.map((t, i) => `${i + 1}. ${t}`).join("\n");
+  const titles = [
+    `Amazing ${topic} | Must Watch!`,
+    `Learn About ${topic} Today`,
+    `${topic} - Everything You Need to Know`,
+    `Best ${topic} Video for You`,
+    `Discover the Beauty of ${topic}`
+  ];
 
-document.getElementById("description").textContent =
-  `Welcome to AI MAX!\n\nIn this ${type}, we explore ${topic}.\n\nCategory: ${category}\n\nWatch, learn and share this video!`;
+  const description =
+    `Welcome to AI MAX!
 
-const tags = [
-  "#YouTube",
-  "#Shorts",
-  "#AI",
-  "#" + category,
-  "#" + topic.replace(/\s+/g, "")
-];
+In this ${type}, we explore ${topic}.
 
-document.getElementById("hashtags").textContent =
-  tags.join(" ");
+Category: ${category}
 
-alert("AI MAX Content Generated Successfully!");
-}
-function copyText(id) {
-  const text = document.getElementById(id).textContent;
-  navigator.clipboard.writeText(text)
-    .then(() => alert("Copied successfully!"))
-    .catch(() => alert("Copy is unavailable in this browser."));
+Watch, learn and share this video!
+
+Subscribe for more amazing content!`;
+
+  const hashtags = [
+    "#YouTube",
+    "#Shorts",
+    "#AI",
+    `#${topic.replace(/\s+/g, "")}`,
+    `#${category.replace(/\s+/g, "")}`,
+    "#ContentCreator",
+    "#YouTubeVideos"
+  ];
+
+  document.getElementById("titles").textContent =
+    titles.map((t, i) => `${i + 1}. ${t}`).join("\n");
+
+  document.getElementById("description").textContent = description;
+
+  document.getElementById("hashtags").textContent =
+    hashtags.join(" ");
+
+  alert("AI MAX Content Generated Successfully!");
 }
 
 function makePrompt() {
@@ -293,28 +301,39 @@ function makePrompt() {
   const type = document.getElementById("type").value;
 
   if (!topic) {
-    alert("Please enter a topic first!");
+    alert("Please enter a video topic first!");
     return;
   }
 
-  const prompt = `
-You are a professional YouTube content assistant.
+  const prompt =
+    `Create an engaging ${type} about ${topic}.
 
-Topic: ${topic}
 Category: ${category}
-Video type: ${type}
 
-Generate:
-1. Five attractive video titles.
-2. One engaging description.
-3. Ten relevant hashtags.
+Include:
+1. An interesting video script.
+2. A powerful opening hook.
+3. Useful information about the topic.
+4. A memorable ending.
+5. Suggestions for visuals.
 
-Make the content original, useful and relevant.
-`;
+Make the content engaging and suitable for YouTube.`;
 
   document.getElementById("aiPrompt").textContent = prompt;
 }
 
+function copyText(id) {
+  const element = document.getElementById(id);
+
+  if (!element) {
+    alert("Copy area not found!");
+    return;
+  }
+
+  navigator.clipboard.writeText(element.innerText || element.textContent)
+    .then(() => alert("Copied successfully!"))
+    .catch(() => alert("Copy failed. Please try again."));
+}
 </script>
 </body>
 </html>
