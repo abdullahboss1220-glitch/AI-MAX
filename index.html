@@ -245,7 +245,7 @@ footer {
 
 <script>
   
-function generate() {
+async function generate() {
   const topic = document.getElementById("topic").value.trim();
   const category = document.getElementById("category").value;
   const type = document.getElementById("type").value;
@@ -255,44 +255,31 @@ function generate() {
     return;
   }
 
-  const titles = [
-    `Amazing ${topic} | Must Watch!`,
-    `Learn About ${topic} Today`,
-    `${topic} - Everything You Need to Know`,
-    `Best ${topic} Video for You`,
-    `Discover the Beauty of ${topic}`
-  ];
+  try {
+    const response = await fetch("http://localhost:3000/generate", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        topic: topic,
+        category: category,
+        type: type
+      })
+    });
 
-  const description =
-    `Welcome to AI MAX!
+    if (!response.ok) {
+      throw new Error("Backend request failed");
+    }
 
-In this ${type}, we explore ${topic}.
+    const data = await response.json();
 
-Category: ${category}
+    alert("Backend connected! Topic received: " + data.topic);
 
-Watch, learn and share this video!
-
-Subscribe for more amazing content!`;
-
-  const hashtags = [
-    "#YouTube",
-    "#Shorts",
-    "#AI",
-    `#${topic.replace(/\s+/g, "")}`,
-    `#${category.replace(/\s+/g, "")}`,
-    "#ContentCreator",
-    "#YouTubeVideos"
-  ];
-
-  document.getElementById("titles").textContent =
-    titles.map((t, i) => `${i + 1}. ${t}`).join("\n");
-
-  document.getElementById("description").textContent = description;
-
-  document.getElementById("hashtags").textContent =
-    hashtags.join(" ");
-
-  alert("AI MAX Content Generated Successfully!");
+  } catch (error) {
+    console.error(error);
+    alert("Backend connection failed. Please check the server.");
+  }
 }
 
 function makePrompt() {
