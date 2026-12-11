@@ -191,6 +191,17 @@ footer {
   <div id="titles" class="result">Your titles will appear here.</div>
   <button class="copy" onclick="copyText('titles')">Copy Titles</button>
 </div>
+  
+  <div class="panel">
+  <h3>YouTube Script Generator</h3>
+  <p>Create a video script for your topic.</p>
+  <div id="script" class="result">
+    Your video script will appear here.
+  </div>
+  <button class="copy" onclick="copyText('script')">
+    Copy Script
+  </button>
+</div>
 
 <div class="panel">
   <h3>Video Description</h3>
@@ -277,7 +288,25 @@ async function generate() {
 
     document.getElementById("hashtags").textContent =
       data.hashtags.join(" ");
+document.getElementById("script").textContent =
+`[Opening Hook]
 
+Are you ready to learn about ${topic}?
+
+[Introduction]
+
+Welcome to AI MAX! Today, our topic is ${topic}.
+
+[Main Content]
+
+Category: ${category}
+Video Type: ${type}
+
+Let's explore ${topic} and learn some important points about it.
+
+[Ending]
+
+Thank you for watching! Like, share and subscribe for more videos.`;
     alert("AI MAX content generated successfully!");
 
   } catch (error) {
