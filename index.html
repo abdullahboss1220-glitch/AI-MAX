@@ -261,11 +261,7 @@ async function generate() {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({
-        topic: topic,
-        category: category,
-        type: type
-      })
+      body: JSON.stringify({ topic, category, type })
     });
 
     if (!response.ok) {
@@ -274,7 +270,15 @@ async function generate() {
 
     const data = await response.json();
 
-    alert("Backend connected! Topic received: " + data.topic);
+    document.getElementById("titles").textContent =
+      data.titles.map((title, i) => `${i + 1}. ${title}`).join("\n");
+
+    document.getElementById("description").textContent = data.description;
+
+    document.getElementById("hashtags").textContent =
+      data.hashtags.join(" ");
+
+    alert("AI MAX content generated successfully!");
 
   } catch (error) {
     console.error(error);
