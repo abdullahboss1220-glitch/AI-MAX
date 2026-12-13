@@ -214,7 +214,22 @@ footer {
   <div id="hashtags" class="result">Your hashtags will appear here.</div>
   <button class="copy" onclick="copyText('hashtags')">Copy Hashtags</button>
 </div>
+<div class="panel">
+  <h3>YouTube Thumbnail Ideas Generator</h3>
+  <p>Generate creative thumbnail ideas for your video.</p>
 
+  <button class="copy" onclick="generateThumbnailIdeas()">
+    Generate Thumbnail Ideas
+  </button>
+
+  <div id="thumbnailIdeas" class="result">
+    Your thumbnail ideas will appear here.
+  </div>
+
+  <button class="copy" onclick="copyText('thumbnailIdeas')">
+    Copy Thumbnail Ideas
+  </button>
+</div>
 <footer>AI MAX © 2026 | Your Content, Your Creativity</footer>
 <div class="panel">
   <h3>AI Prompt Generator</h3>
@@ -232,6 +247,7 @@ footer {
   <p>Generate YouTube video titles.</p>
   <p>Create engaging video descriptions.</p>
   <p>Generate relevant hashtags.</p>
+  <p>Generate creative YouTube thumbnail ideas.</p>
   <p>Create AI prompts for your content.</p>
 </div>
 
@@ -314,7 +330,35 @@ Thank you for watching! Like, share and subscribe for more videos.`;
     alert("Backend connection failed. Please check the server.");
   }
 }
+function generateThumbnailIdeas() {
+  const topic = document.getElementById("topic").value.trim();
+  const category = document.getElementById("category").value;
 
+  if (!topic) {
+    alert("Please enter a video topic first!");
+    return;
+  }
+
+  const ideas =
+`YOUTUBE THUMBNAIL IDEAS
+
+Video Topic: ${topic}
+Category: ${category}
+
+IDEA 1: Bold & Eye-Catching
+Text: "${topic}"
+Design: Large bold text with an attractive background.
+
+IDEA 2: Clean & Professional
+Text: "Learn About ${topic}"
+Design: Simple layout with clear text and relevant visuals.
+
+IDEA 3: Creative & Colorful
+Text: "Discover ${topic}"
+Design: Bright colors, attractive visuals and readable text.`;
+
+  document.getElementById("thumbnailIdeas").textContent = ideas;
+}
 function makePrompt() {
   const topic = document.getElementById("topic").value.trim();
   const category = document.getElementById("category").value;
