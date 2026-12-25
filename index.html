@@ -259,40 +259,187 @@ fetch("/.netlify/functions/generate", {
       throw new Error("Backend connection failed");
     }
 
-    const titles = [
-  `${topic} | Complete Guide`,
-  `Amazing Facts About ${topic}`,
-  `Top 5 Things About ${topic}`,
-  `You Need to Know This About ${topic}`,
-  `Discover the Power of ${topic}`,
-  `${topic} Explained Simply`,
-  `The Best of ${topic}`,
-  `Why ${topic} Matters`,
-  `${topic} | Must Watch`,
-  `Learn Something New About ${topic}`
-];
+ let titles = [];
+let description = "";
+
+if (category === "Islamic") {
+  titles = [
+    `${topic} | Beautiful Islamic Reminder`,
+    `Learn About ${topic}`,
+    `${topic} | Quran and Sunnah`,
+    `A Beautiful Message About ${topic}`,
+    `Remember Allah | ${topic}`,
+    `${topic} | Islamic Knowledge`,
+    `Daily Islamic Reminder`,
+    `The Beauty of ${topic}`,
+    `${topic} | Short Islamic Video`,
+    `Share This Islamic Reminder`
+  ];
+
+  description = `Assalamu Alaikum!
+
+In this ${type}, we share a beautiful Islamic reminder about ${topic}.
+
+May Allah guide us all towards goodness. Ameen.
+
+Like, share and subscribe for more Islamic content.`;
+
+} else if (category === "Gaming") {
+  titles = [
+    `${topic} | Epic Gaming Moments`,
+    `Best ${topic} Gameplay`,
+    `${topic} | Pro Gaming Tips`,
+    `Amazing ${topic} Highlights`,
+    `Can You Beat ${topic}?`,
+    `${topic} | Ultimate Challenge`,
+    `Top Gaming Moments`,
+    `${topic} Gameplay Explained`,
+    `Must Watch Gaming Video`,
+    `The World of ${topic}`
+  ];
+
+  description = `Welcome to AI MAX Gaming!
+
+Watch this ${type} about ${topic}. Enjoy exciting gameplay, highlights and gaming content!`;
+
+} else if (category === "Education") {
+  titles = [
+    `${topic} Explained Simply`,
+    `Learn ${topic} in Minutes`,
+    `Top Facts About ${topic}`,
+    `${topic} | Easy Learning`,
+    `Everything About ${topic}`,
+    `Understand ${topic} Easily`,
+    `${topic} | Complete Guide`,
+    `Important Lessons About ${topic}`,
+    `Learn Something New Today`,
+    `${topic} | Educational Video`
+  ];
+
+  description = `Welcome to AI MAX Education!
+
+Learn about ${topic} in this ${type}. Explore useful information and improve your knowledge.`;
+
+} else if (category === "Technology") {
+  titles = [
+    `Latest Technology: ${topic}`,
+    `${topic} Explained`,
+    `Amazing Facts About ${topic}`,
+    `Future of ${topic}`,
+    `${topic} | Tech Guide`,
+    `How Does ${topic} Work?`,
+    `Technology You Should Know`,
+    `${topic} | Tech Updates`,
+    `Discover ${topic}`,
+    `Everything About ${topic}`
+  ];
+
+  description = `Welcome to AI MAX Technology!
+
+Explore ${topic} in this ${type}. Discover technology, useful information and exciting developments.`;
+
+} else {
+  titles = [
+    `${topic} | Must Watch`,
+    `Amazing Facts About ${topic}`,
+    `Top 5 Things About ${topic}`,
+    `Discover ${topic}`,
+    `${topic} Explained Simply`,
+    `The Best of ${topic}`,
+    `Why ${topic} Matters`,
+    `${topic} | Complete Guide`,
+    `Interesting Things About ${topic}`,
+    `Watch This Amazing Video`
+  ];
+
+  description = `Welcome to AI MAX!
+
+Enjoy this ${type} about ${topic} in the ${category} category. Like, share and subscribe for more content!`;
+}
 
 document.getElementById("titles").textContent =
   titles.map((t, i) => `${i + 1}. ${t}`).join("\n");
 
 document.getElementById("description").textContent =
-  `Welcome to AI MAX!\n\nIn this ${type}, we explore ${topic} in the ${category} category. Watch till the end to learn something useful!\n\nIf you enjoyed this content, like, share and subscribe for more!\n\n#${category.replace(/\s+/g, "")} #${topic.replace(/\s+/g, "")}`;
+  description;
 
-const tags = [
-  "#YouTube",
-  "#Shorts",
-  "#AI",
-  "#ContentCreator",
-  `#${category.replace(/\s+/g, "")}`,
-  `#${topic.replace(/\s+/g, "")}`,
-  "#YouTubeVideos",
-  "#Trending",
-  "#LearnSomethingNew",
-  "#AIContent"
-];
+
+let tags = [];
+
+if (category === "Islamic") {
+  tags = [
+    "#Islamic",
+    "#Quran",
+    "#Dua",
+    "#Allah",
+    "#IslamicReminder",
+    "#Deen",
+    "#Muslim",
+    "#IslamicKnowledge",
+    "#QuranShorts",
+    "#DailyReminder"
+  ];
+
+} else if (category === "Gaming") {
+  tags = [
+    "#Gaming",
+    "#Gameplay",
+    "#Gamer",
+    "#GamingShorts",
+    "#FreeFire",
+    "#GamingTips",
+    "#ProGaming",
+    "#GameHighlights",
+    "#YouTubeGaming",
+    "#EpicGameplay"
+  ];
+
+} else if (category === "Education") {
+  tags = [
+    "#Education",
+    "#Learning",
+    "#Study",
+    "#Knowledge",
+    "#EducationalVideos",
+    "#LearnEveryday",
+    "#StudyTips",
+    "#Science",
+    "#EducationShorts",
+    "#LearningJourney"
+  ];
+
+} else if (category === "Technology") {
+  tags = [
+    "#Technology",
+    "#Tech",
+    "#AI",
+    "#Innovation",
+    "#TechNews",
+    "#FutureTech",
+    "#DigitalWorld",
+    "#TechUpdates",
+    "#TechnologyShorts",
+    "#ArtificialIntelligence"
+  ];
+
+} else {
+  tags = [
+    "#Entertainment",
+    "#YouTube",
+    "#Shorts",
+    "#Trending",
+    "#ViralVideos",
+    "#Fun",
+    "#ContentCreator",
+    "#Videos",
+    "#Explore",
+    "#WatchNow"
+  ];
+}
 
 document.getElementById("hashtags").textContent =
   tags.join(" ");
+
 
     alert("AI MAX Backend Connected Successfully!");
 
@@ -370,4 +517,3 @@ function downloadThumbnail() {
 </script>
 </body>
 </html>
-
