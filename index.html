@@ -364,81 +364,31 @@ document.getElementById("description").textContent =
   description;
 
 
-let tags = [];
+let topicWords = topic.trim().split(/\s+/);
+
+let topicTags = topicWords
+  .filter(word => word.length > 2)
+  .map(word => "#" + word.replace(/[^a-zA-Z0-9]/g, ""));
+
+let categoryTags = [];
 
 if (category === "Islamic") {
-  tags = [
-    "#Islamic",
-    "#Quran",
-    "#Dua",
-    "#Allah",
-    "#IslamicReminder",
-    "#Deen",
-    "#Muslim",
-    "#IslamicKnowledge",
-    "#QuranShorts",
-    "#DailyReminder"
-  ];
-
+  categoryTags = ["#Islamic", "#Quran", "#Dua", "#Allah", "#Deen"];
 } else if (category === "Gaming") {
-  tags = [
-    "#Gaming",
-    "#Gameplay",
-    "#Gamer",
-    "#GamingShorts",
-    "#FreeFire",
-    "#GamingTips",
-    "#ProGaming",
-    "#GameHighlights",
-    "#YouTubeGaming",
-    "#EpicGameplay"
-  ];
-
+  categoryTags = ["#Gaming", "#Gameplay", "#Gamer", "#GamingTips"];
 } else if (category === "Education") {
-  tags = [
-    "#Education",
-    "#Learning",
-    "#Study",
-    "#Knowledge",
-    "#EducationalVideos",
-    "#LearnEveryday",
-    "#StudyTips",
-    "#Science",
-    "#EducationShorts",
-    "#LearningJourney"
-  ];
-
+  categoryTags = ["#Education", "#Learning", "#Study", "#Knowledge"];
 } else if (category === "Technology") {
-  tags = [
-    "#Technology",
-    "#Tech",
-    "#AI",
-    "#Innovation",
-    "#TechNews",
-    "#FutureTech",
-    "#DigitalWorld",
-    "#TechUpdates",
-    "#TechnologyShorts",
-    "#ArtificialIntelligence"
-  ];
-
+  categoryTags = ["#Technology", "#Tech", "#AI", "#Innovation"];
 } else {
-  tags = [
-    "#Entertainment",
-    "#YouTube",
-    "#Shorts",
-    "#Trending",
-    "#ViralVideos",
-    "#Fun",
-    "#ContentCreator",
-    "#Videos",
-    "#Explore",
-    "#WatchNow"
-  ];
+  categoryTags = ["#Entertainment", "#Videos", "#Fun", "#ContentCreator"];
 }
 
-document.getElementById("hashtags").textContent =
-  tags.join(" ");
+let typeTag = type === "YouTube Shorts" ? "#Shorts" : "#YouTube";
+
+let tags = [...new Set([...topicTags, ...categoryTags, typeTag])].slice(0, 10);
+
+document.getElementById("hashtags").textContent = tags.join(" ");
 
 
     alert("AI MAX Backend Connected Successfully!");
