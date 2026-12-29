@@ -101,6 +101,7 @@ footer {
 <nav class="panel" style="text-align:center;">
   <a href="#home" style="color:#65a9ff; margin:10px;">Home</a>
   <a href="#features" style="color:#65a9ff; margin:10px;">Features</a>
+<a href="#pricing" style="color:#65a9ff; margin:10px;">Pricing</a>
   <a href="#about" style="color:#65a9ff; margin:10px;">About</a>
   <a href="#contact" style="color:#65a9ff; margin:10px;">Contact</a>
 </nav>
@@ -159,6 +160,27 @@ footer {
   <p>✦ Hashtags Generator</p>
   <p>✦ YouTube Thumbnail Design Editor</p>
   <p>✦ AI Prompt Generator</p>
+</div>
+<div class="panel" id="pricing">
+  <h2>AI MAX Pricing Plans</h2>
+
+  <div class="panel">
+    <h3>Free Plan</h3>
+    <h2>$0 / Month</h2>
+    <p>✓ YouTube Titles Generator</p>
+    <p>✓ Video Description Generator</p>
+    <p>✓ Hashtags Generator</p>
+    <p>✓ Thumbnail Design Editor</p>
+    <p>✓ AI Prompt Generator</p>
+    <p>Free access to available features.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Premium Plan</h3>
+    <h2>Coming Soon</h2>
+    <p>More advanced features planned for the future.</p>
+    <p>Premium services are not available yet.</p>
+  </div>
 </div>
 <div class="panel" id="contact">
   <h3>Contact Us</h3>
@@ -263,94 +285,169 @@ fetch("/.netlify/functions/generate", {
 let description = "";
 
 if (category === "Islamic") {
-  titles = [
-    `${topic} | Beautiful Islamic Reminder`,
-    `Learn About ${topic}`,
-    `${topic} | Quran and Sunnah`,
-    `A Beautiful Message About ${topic}`,
-    `Remember Allah | ${topic}`,
-    `${topic} | Islamic Knowledge`,
-    `Daily Islamic Reminder`,
-    `The Beauty of ${topic}`,
-    `${topic} | Short Islamic Video`,
-    `Share This Islamic Reminder`
-  ];
+  if (type === "YouTube Shorts") {
+    titles = [
+      `${topic} 🤲 | A Beautiful Islamic Reminder`,
+      `Never Forget This About ${topic}`,
+      `${topic} | Daily Islamic Reminder`,
+      `A Message That Touches the Heart`,
+      `Remember Allah | ${topic}`,
+      `${topic} in 60 Seconds`,
+      `Beautiful Reminder About ${topic}`,
+      `One Powerful Islamic Reminder`,
+      `${topic} | Share This Reminder`,
+      `A Short Reminder for Every Muslim`
+    ];
+  } else {
+    titles = [
+      `${topic} | Complete Islamic Guide`,
+      `Everything You Should Know About ${topic}`,
+      `${topic} Explained Through Quran and Sunnah`,
+      `Understanding the Importance of ${topic}`,
+      `A Detailed Islamic Guide to ${topic}`,
+      `${topic} | Islamic Knowledge and Lessons`,
+      `Learn About ${topic} in Islam`,
+      `The Beauty and Wisdom of ${topic}`,
+      `${topic} | Important Islamic Lessons`,
+      `A Complete Reminder About ${topic}`
+    ];
+  }
 
   description = `Assalamu Alaikum!
 
-In this ${type}, we share a beautiful Islamic reminder about ${topic}.
+In this ${type}, we share Islamic knowledge and a reminder about ${topic}.
 
 May Allah guide us all towards goodness. Ameen.
 
 Like, share and subscribe for more Islamic content.`;
 
 } else if (category === "Gaming") {
-  titles = [
-    `${topic} | Epic Gaming Moments`,
-    `Best ${topic} Gameplay`,
-    `${topic} | Pro Gaming Tips`,
-    `Amazing ${topic} Highlights`,
-    `Can You Beat ${topic}?`,
-    `${topic} | Ultimate Challenge`,
-    `Top Gaming Moments`,
-    `${topic} Gameplay Explained`,
-    `Must Watch Gaming Video`,
-    `The World of ${topic}`
-  ];
+  if (type === "YouTube Shorts") {
+    titles = [
+      `${topic} 🔥 | Epic Gaming Moment`,
+      `Insane ${topic} Gameplay!`,
+      `Can You Beat This ${topic}?`,
+      `${topic} | Best Gaming Moment`,
+      `Wait for the Ending!`,
+      `${topic} | Pro Gaming Skills`,
+      `Unbelievable ${topic} Moment`,
+      `This Gameplay Is Amazing!`,
+      `${topic} | Quick Gaming Challenge`,
+      `Epic Gaming Short`
+    ];
+  } else {
+    titles = [
+      `${topic} | Complete Gameplay`,
+      `Ultimate ${topic} Gaming Guide`,
+      `Best Tips and Tricks for ${topic}`,
+      `${topic} | Full Gameplay and Review`,
+      `How to Improve at ${topic}`,
+      `${topic} | Beginner to Pro Guide`,
+      `Top Strategies for ${topic}`,
+      `Amazing ${topic} Gaming Highlights`,
+      `Everything You Need to Know About ${topic}`,
+      `${topic} | Ultimate Gaming Challenge`
+    ];
+  }
 
   description = `Welcome to AI MAX Gaming!
 
-Watch this ${type} about ${topic}. Enjoy exciting gameplay, highlights and gaming content!`;
+Watch this ${type} about ${topic}. Enjoy gameplay, highlights, tips and gaming content!`;
 
 } else if (category === "Education") {
-  titles = [
-    `${topic} Explained Simply`,
-    `Learn ${topic} in Minutes`,
-    `Top Facts About ${topic}`,
-    `${topic} | Easy Learning`,
-    `Everything About ${topic}`,
-    `Understand ${topic} Easily`,
-    `${topic} | Complete Guide`,
-    `Important Lessons About ${topic}`,
-    `Learn Something New Today`,
-    `${topic} | Educational Video`
-  ];
+  if (type === "YouTube Shorts") {
+    titles = [
+      `${topic} Explained in 60 Seconds`,
+      `Learn ${topic} Quickly!`,
+      `One Amazing Fact About ${topic}`,
+      `${topic} Made Easy`,
+      `Did You Know This About ${topic}?`,
+      `${topic} | Quick Learning`,
+      `Understand ${topic} in Seconds`,
+      `A Simple Lesson About ${topic}`,
+      `Learn Something New Today`,
+      `${topic} | Study Short`
+    ];
+  } else {
+    titles = [
+      `${topic} | Complete Beginner's Guide`,
+      `Learn Everything About ${topic}`,
+      `${topic} Explained Step by Step`,
+      `Top Facts and Concepts About ${topic}`,
+      `A Complete Guide to Understanding ${topic}`,
+      `${topic} | Detailed Educational Lesson`,
+      `How Does ${topic} Work?`,
+      `Important Lessons About ${topic}`,
+      `${topic} | Full Explanation`,
+      `Master the Basics of ${topic}`
+    ];
+  }
 
   description = `Welcome to AI MAX Education!
 
 Learn about ${topic} in this ${type}. Explore useful information and improve your knowledge.`;
 
 } else if (category === "Technology") {
-  titles = [
-    `Latest Technology: ${topic}`,
-    `${topic} Explained`,
-    `Amazing Facts About ${topic}`,
-    `Future of ${topic}`,
-    `${topic} | Tech Guide`,
-    `How Does ${topic} Work?`,
-    `Technology You Should Know`,
-    `${topic} | Tech Updates`,
-    `Discover ${topic}`,
-    `Everything About ${topic}`
-  ];
+  if (type === "YouTube Shorts") {
+    titles = [
+      `${topic} in 60 Seconds`,
+      `Amazing Tech Fact About ${topic}`,
+      `The Future of ${topic}`,
+      `${topic} Explained Quickly`,
+      `Did You Know This About ${topic}?`,
+      `Tech You Should Know!`,
+      `${topic} | Quick Tech Update`,
+      `One Minute of Technology`,
+      `Discover ${topic}`,
+      `Amazing Technology Short`
+    ];
+  } else {
+    titles = [
+      `${topic} | Complete Technology Guide`,
+      `How Does ${topic} Work?`,
+      `Everything About ${topic}`,
+      `The Future and Impact of ${topic}`,
+      `${topic} Explained in Detail`,
+      `Latest Developments in ${topic}`,
+      `${topic} | Full Tech Guide`,
+      `Benefits and Challenges of ${topic}`,
+      `Understanding the Technology Behind ${topic}`,
+      `${topic} | Complete Overview`
+    ];
+  }
 
   description = `Welcome to AI MAX Technology!
 
 Explore ${topic} in this ${type}. Discover technology, useful information and exciting developments.`;
 
 } else {
-  titles = [
-    `${topic} | Must Watch`,
-    `Amazing Facts About ${topic}`,
-    `Top 5 Things About ${topic}`,
-    `Discover ${topic}`,
-    `${topic} Explained Simply`,
-    `The Best of ${topic}`,
-    `Why ${topic} Matters`,
-    `${topic} | Complete Guide`,
-    `Interesting Things About ${topic}`,
-    `Watch This Amazing Video`
-  ];
+  if (type === "YouTube Shorts") {
+    titles = [
+      `${topic} 😂 | Must Watch!`,
+      `You Won't Expect This!`,
+      `Amazing Moment: ${topic}`,
+      `${topic} | Watch Till the End`,
+      `This Is So Interesting!`,
+      `Top Moment of ${topic}`,
+      `${topic} in 60 Seconds`,
+      `Unbelievable ${topic} Moment`,
+      `Don't Miss This!`,
+      `${topic} | Viral Video Short`
+    ];
+  } else {
+    titles = [
+      `${topic} | Full Video`,
+      `Everything You Need to Know About ${topic}`,
+      `Top 10 Interesting Things About ${topic}`,
+      `${topic} | Complete Guide`,
+      `Amazing Stories About ${topic}`,
+      `Why ${topic} Is Worth Watching`,
+      `${topic} | Full Entertainment Video`,
+      `Discover the World of ${topic}`,
+      `The Best Moments of ${topic}`,
+      `${topic} | Detailed Video`
+    ];
+  }
 
   description = `Welcome to AI MAX!
 
